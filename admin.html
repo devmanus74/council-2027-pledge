@@ -3,54 +3,402 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Council 2027 | Admin Dashboard</title>
 
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f6fb;color:#243047}
-header{background:linear-gradient(135deg,#123a76,#245aa4);color:white;padding:26px 30px}
-header h1{margin:0;font-size:25px}
-header p{margin:8px 0 0;opacity:.9}
-.container{max-width:1350px;margin:auto;padding:24px}
-.card{background:white;padding:24px;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.06);margin-bottom:20px}
-.login-card{max-width:420px;margin:65px auto}
-h2{color:#173b78;margin-top:0}
-label{display:block;margin:15px 0 7px;font-weight:bold;font-size:14px}
-input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;background:white}
-button{padding:12px 18px;border:none;border-radius:8px;background:#173b78;color:white;font-weight:bold;cursor:pointer}
-button:hover{background:#245aa4}
-button:disabled{opacity:.5;cursor:not-allowed}
-.secondary{background:#e8eef8;color:#173b78}
-.secondary:hover{background:#d8e4f4}
-.danger{background:#b42318}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
-.stat{background:white;padding:22px;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.05)}
-.stat-label{font-size:13px;color:#667085}
-.stat-value{font-size:29px;font-weight:bold;color:#173b78;margin-top:8px}
-.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:20px}
-.table-wrapper{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:1100px}
-th{background:#edf3fb;color:#173b78;text-align:left;font-size:13px;padding:13px;white-space:nowrap}
-td{padding:13px;border-bottom:1px solid #e5e7eb;font-size:13px;vertical-align:top}
-tr:hover{background:#f8faff}
-.badge{display:inline-block;padding:5px 9px;border-radius:6px;font-size:12px;font-weight:bold}
-.unique{background:#e4f6ec;color:#137a49}
-.duplicate{background:#fff1e7;color:#b54708}
-.status{margin-top:12px;color:#667085;font-size:14px}
-.error{color:#b42318}
-.dashboard-header{display:flex;justify-content:space-between;align-items:center;gap:15px}
-#dashboard{display:none}
-#loginSection{display:block}
-@media(max-width:900px){
-.stats{grid-template-columns:repeat(2,1fr)}
-.filters{grid-template-columns:repeat(2,1fr)}
+:root {
+  --blue: #173b78;
+  --blue2: #245aa4;
+  --bg: #f3f6fb;
+  --text: #243047;
+  --muted: #667085;
+  --border: #e5e7eb;
 }
-@media(max-width:600px){
-.container{padding:14px}
-header{padding:22px 18px}
-.stats,.filters{grid-template-columns:1fr}
-.dashboard-header{align-items:flex-start;flex-direction:column}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+header {
+  background: linear-gradient(135deg, #123a76, #245aa4);
+  color: white;
+  padding: 25px 30px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 25px;
+}
+
+header p {
+  margin: 8px 0 0;
+  opacity: .9;
+}
+
+.container {
+  max-width: 1450px;
+  margin: auto;
+  padding: 24px;
+}
+
+.card {
+  background: white;
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0,0,0,.06);
+  margin-bottom: 20px;
+}
+
+.login-card {
+  max-width: 420px;
+  margin: 65px auto;
+}
+
+h2 {
+  color: var(--blue);
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin: 15px 0 7px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+  background: white;
+}
+
+button {
+  padding: 11px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--blue);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--blue2);
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.secondary {
+  background: #e8eef8;
+  color: var(--blue);
+}
+
+.secondary:hover {
+  background: #d8e4f4;
+}
+
+.danger {
+  background: #b42318;
+}
+
+.danger:hover {
+  background: #912018;
+}
+
+.small-button {
+  padding: 8px 11px;
+  font-size: 12px;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.stat {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0,0,0,.05);
+}
+
+.stat-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.stat-value {
+  font-size: 29px;
+  font-weight: bold;
+  color: var(--blue);
+  margin-top: 8px;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.action-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1250px;
+}
+
+th {
+  background: #edf3fb;
+  color: var(--blue);
+  text-align: left;
+  font-size: 13px;
+  padding: 13px;
+  white-space: nowrap;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+tr:hover {
+  background: #f8faff;
+}
+
+.badge {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.unique {
+  background: #e4f6ec;
+  color: #137a49;
+}
+
+.duplicate {
+  background: #fff1e7;
+  color: #b54708;
+}
+
+.missing {
+  background: #f2f4f7;
+  color: #667085;
+}
+
+.status {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.error {
+  color: #b42318;
+}
+
+.photo-cell {
+  min-width: 155px;
+}
+
+.photo-thumb {
+  width: 70px;
+  height: 85px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  display: block;
+  margin-bottom: 7px;
+  cursor: pointer;
+  background: #f2f4f7;
+}
+
+.photo-placeholder {
+  width: 70px;
+  height: 85px;
+  background: #edf3fb;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+  margin-bottom: 7px;
+}
+
+.photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.photo-actions button {
+  padding: 7px 9px;
+  font-size: 11px;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.pagination-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(10,20,40,.85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  background: white;
+  width: min(900px, 100%);
+  max-height: 95vh;
+  border-radius: 14px;
+  overflow: auto;
+  padding: 20px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.modal-header h2 {
+  margin: 0;
+}
+
+.modal-image {
+  display: block;
+  max-width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  margin: 18px auto;
+  border-radius: 8px;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#dashboard {
+  display: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media(max-width:900px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filters {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width:600px) {
+  .container {
+    padding: 14px;
+  }
+
+  header {
+    padding: 22px 18px;
+  }
+
+  header h1 {
+    font-size: 21px;
+  }
+
+  .stats,
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .card {
+    padding: 17px;
+  }
 }
 </style>
 </head>
@@ -63,23 +411,44 @@ header{padding:22px 18px}
       <h1>Council 2027 | Pledge Dashboard</h1>
       <p>Jan'27 Initiative • Administrative Portal</p>
     </div>
-    <button id="logoutButton" class="danger" type="button" hidden>Logout</button>
+
+    <button
+      id="logoutButton"
+      class="danger"
+      type="button"
+      hidden>
+      Logout
+    </button>
   </div>
 </header>
 
+<!-- LOGIN -->
+
 <section id="loginSection">
   <div class="card login-card">
+
     <h2>Administrator Login</h2>
     <p>Sign in to access pledge submissions.</p>
 
     <form id="loginForm">
       <label for="email">Email Address</label>
-      <input id="email" type="email" autocomplete="username" required>
+      <input
+        id="email"
+        type="email"
+        autocomplete="username"
+        required>
 
       <label for="password">Password</label>
-      <input id="password" type="password" autocomplete="current-password" required>
+      <input
+        id="password"
+        type="password"
+        autocomplete="current-password"
+        required>
 
-      <button id="loginButton" type="submit" style="width:100%;margin-top:22px">
+      <button
+        id="loginButton"
+        type="submit"
+        style="width:100%;margin-top:22px">
         Sign In
       </button>
     </form>
@@ -88,9 +457,12 @@ header{padding:22px 18px}
   </div>
 </section>
 
+<!-- DASHBOARD -->
+
 <main id="dashboard" class="container">
 
   <div class="stats">
+
     <div class="stat">
       <div class="stat-label">Total Submissions</div>
       <div class="stat-value" id="totalCount">0</div>
@@ -110,15 +482,20 @@ header{padding:22px 18px}
       <div class="stat-label">Sydney + Gold Coast</div>
       <div class="stat-value" id="goldCoastCount">0</div>
     </div>
+
   </div>
 
   <div class="card">
+
     <h2>Search & Filter Submissions</h2>
 
     <div class="filters">
+
       <div>
         <label for="searchInput">Search</label>
-        <input id="searchInput" placeholder="L1 Code, Name or Branch">
+        <input
+          id="searchInput"
+          placeholder="L1 Code, Name or Branch">
       </div>
 
       <div>
@@ -133,7 +510,9 @@ header{padding:22px 18px}
         <select id="councilFilter">
           <option value="">All Council Pledges</option>
           <option value="Sydney">Sydney</option>
-          <option value="Sydney + Gold Coast">Sydney + Gold Coast</option>
+          <option value="Sydney + Gold Coast">
+            Sydney + Gold Coast
+          </option>
         </select>
       </div>
 
@@ -141,27 +520,45 @@ header{padding:22px 18px}
         <label for="janFilter">Jan'27 Pledge</label>
         <select id="janFilter">
           <option value="">All Jan'27 Pledges</option>
-          <option value="Dubai (Co-pay @ 10k)">Dubai (Co-pay @ 10k)</option>
-          <option value="Dubai (Fully Sponsored)">Dubai (Fully Sponsored)</option>
+          <option value="Dubai (Co-pay @ 10k)">
+            Dubai (Co-pay @ 10k)
+          </option>
+          <option value="Dubai (Fully Sponsored)">
+            Dubai (Fully Sponsored)
+          </option>
           <option value="Dubai (2 Seats - Fully Sponsored)">
             Dubai (2 Seats - Fully Sponsored)
           </option>
         </select>
       </div>
+
     </div>
 
     <div class="actions">
-      <div>
-        <button id="refreshButton" type="button">Refresh Data</button>
-        <button id="resetButton" class="secondary" type="button">Reset Filters</button>
+      <div class="action-group">
+        <button id="refreshButton" type="button">
+          Refresh Data
+        </button>
+
+        <button
+          id="resetButton"
+          class="secondary"
+          type="button">
+          Reset Filters
+        </button>
       </div>
-      <button id="exportButton" type="button">Download CSV for Excel</button>
+
+      <button id="exportButton" type="button">
+        Download CSV for Excel
+      </button>
     </div>
 
     <p id="dashboardStatus" class="status" role="status"></p>
+
   </div>
 
   <div class="card">
+
     <h2>Submission Records</h2>
     <p id="resultCount" class="status"></p>
 
@@ -177,15 +574,77 @@ header{padding:22px 18px}
             <th>Council Pledge</th>
             <th>Jan'27 Pledge</th>
             <th>Duplicate Status</th>
+            <th>Photograph</th>
             <th>Submission ID</th>
           </tr>
         </thead>
+
         <tbody id="submissionRows"></tbody>
       </table>
     </div>
+
+    <div class="pagination">
+      <p id="pageInfo" class="status"></p>
+
+      <div class="pagination-controls">
+        <button
+          id="prevButton"
+          class="secondary"
+          type="button">
+          Previous
+        </button>
+
+        <button
+          id="nextButton"
+          class="secondary"
+          type="button">
+          Next
+        </button>
+      </div>
+    </div>
+
   </div>
 
 </main>
+
+<!-- PHOTO PREVIEW MODAL -->
+
+<div
+  id="photoModal"
+  class="modal"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Photograph preview">
+
+  <div class="modal-content">
+
+    <div class="modal-header">
+      <h2 id="modalTitle">Photograph Preview</h2>
+
+      <button
+        id="closeModalButton"
+        class="danger"
+        type="button">
+        ✕ Close
+      </button>
+    </div>
+
+    <p id="modalStatus" class="status" role="status"></p>
+
+    <img
+      id="modalImage"
+      class="modal-image"
+      alt="Pledge submission photograph"
+      hidden>
+
+    <div class="modal-footer">
+      <button id="modalDownloadButton" type="button">
+        📥 Download Photograph
+      </button>
+    </div>
+
+  </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 
@@ -193,13 +652,17 @@ header{padding:22px 18px}
 (function () {
   "use strict";
 
-  const SUPABASE_URL = "https://sdzfxzkrettuhzizowax.supabase.co";
+  const SUPABASE_URL =
+    "https://sdzfxzkrettuhzizowax.supabase.co";
 
   const PUBLISHABLE_KEY =
     "sb_publishable_TpHbwIsf6mlcOPdx4XtwSA_HNHa6WSz";
 
   const ADMIN_FUNCTION =
     SUPABASE_URL + "/functions/v1/pledge-admin";
+
+  const PHOTO_FUNCTION =
+    SUPABASE_URL + "/functions/v1/pledge-photo";
 
   const client = window.supabase.createClient(
     SUPABASE_URL,
@@ -208,16 +671,21 @@ header{padding:22px 18px}
 
   const $ = id => document.getElementById(id);
 
+  const PAGE_SIZE = 25;
+  const MAX_RECORDS = 5000;
+
   let allSubmissions = [];
   let filteredSubmissions = [];
+  let currentPage = 1;
+  let selectedPhotoRecord = null;
+
+  const photoCache = new Map();
+  let renderGeneration = 0;
 
   /*
-   * IMPORTANT:
-   * Uniqueness is based ONLY on L1 Code.
-   *
-   * Names, branches and channels are NOT used.
-   *
-   * Spaces and casing are ignored.
+   * UNIQUE/DUPLICATE LOGIC:
+   * Based exclusively on L1 Code.
+   * Names, branches and channels are ignored.
    */
   function normalizeCode(value) {
     return String(value ?? "")
@@ -232,7 +700,6 @@ header{padding:22px 18px}
     records.forEach(record => {
       const code = normalizeCode(record.l1_code);
 
-      // Do not treat missing codes as a valid unique L1.
       if (!code) return;
 
       counts.set(code, (counts.get(code) || 0) + 1);
@@ -241,7 +708,22 @@ header{padding:22px 18px}
     return counts;
   }
 
+  function duplicateLabel(record, counts) {
+    const code = normalizeCode(record.l1_code);
+
+    if (!code) return "Missing L1 Code";
+
+    const count = counts.get(code) || 0;
+
+    return count > 1
+      ? "Duplicate (" + count + ")"
+      : "Unique";
+  }
+
   function showLogin() {
+    closePhotoModal();
+    clearPhotoCache();
+
     $("dashboard").style.display = "none";
     $("loginSection").style.display = "block";
     $("logoutButton").hidden = true;
@@ -256,15 +738,17 @@ header{padding:22px 18px}
     $("logoutButton").hidden = false;
   }
 
-  function setStatus(message, error = false) {
+  function setStatus(message, isError = false) {
     $("dashboardStatus").textContent = message;
     $("dashboardStatus").className =
-      error ? "status error" : "status";
+      isError ? "status error" : "status";
   }
 
   async function getSession() {
     const { data, error } = await client.auth.getSession();
+
     if (error) throw error;
+
     return data.session;
   }
 
@@ -279,20 +763,91 @@ header{padding:22px 18px}
       headers: {
         "Authorization": "Bearer " + token,
         "apikey": PUBLISHABLE_KEY
-      }
+      },
+      cache: "no-store"
     });
 
     const result = await response.json();
 
     if (!response.ok || !result.success) {
-      throw new Error(result.error || "Unable to load submissions.");
+      throw new Error(
+        result.error || "Unable to load submissions."
+      );
     }
 
     return result;
   }
 
+  async function fetchPhoto(submissionId, download = false) {
+    const session = await getSession();
+
+    if (!session) {
+      throw new Error("Administrator login required");
+    }
+
+    const response = await fetch(PHOTO_FUNCTION, {
+      method: "POST",
+      headers: {
+        "Authorization": "Bearer " + session.access_token,
+        "apikey": PUBLISHABLE_KEY,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        submission_id: submissionId,
+        download
+      }),
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      let message = "Unable to load photograph";
+
+      try {
+        const result = await response.json();
+        message = result.error || message;
+      } catch {}
+
+      throw new Error(message);
+    }
+
+    const contentType =
+      response.headers.get("content-type") || "";
+
+    if (!contentType.startsWith("image/")) {
+      throw new Error(
+        "Photo function did not return an image."
+      );
+    }
+
+    return response.blob();
+  }
+
+  function clearPhotoCache() {
+    photoCache.forEach(url => {
+      URL.revokeObjectURL(url);
+    });
+
+    photoCache.clear();
+    renderGeneration++;
+  }
+
+  async function getPhotoURL(submissionId) {
+    if (photoCache.has(submissionId)) {
+      return photoCache.get(submissionId);
+    }
+
+    const blob = await fetchPhoto(submissionId);
+
+    const url = URL.createObjectURL(blob);
+
+    photoCache.set(submissionId, url);
+
+    return url;
+  }
+
   async function loadSubmissions() {
     setStatus("Loading submissions...");
+
     $("refreshButton").disabled = true;
     $("exportButton").disabled = true;
 
@@ -304,31 +859,43 @@ header{padding:22px 18px}
         return;
       }
 
-      const firstPage = await fetchPage(1, session.access_token);
+      const firstPage = await fetchPage(
+        1,
+        session.access_token
+      );
 
       const total = Number(firstPage.total) || 0;
-      const totalPages = Math.ceil(total / 100);
 
-      if (total > 5000) {
+      if (total > MAX_RECORDS) {
         throw new Error(
-          "More than 5,000 records. Server-side export is required."
+          "More than 5,000 submissions. Server-side export is required."
         );
       }
 
       const records = [...firstPage.submissions];
+      const totalPages = Math.ceil(total / 100);
 
       for (let page = 2; page <= totalPages; page++) {
-        const result = await fetchPage(page, session.access_token);
+        const result = await fetchPage(
+          page,
+          session.access_token
+        );
+
         records.push(...result.submissions);
       }
 
+      clearPhotoCache();
+
       allSubmissions = records;
+      currentPage = 1;
 
       populateChannels();
       updateStatistics();
       applyFilters();
 
-      setStatus("Loaded " + records.length + " submissions.");
+      setStatus(
+        "Loaded " + records.length + " submissions."
+      );
 
     } catch (error) {
       console.error(error);
@@ -369,8 +936,8 @@ header{padding:22px 18px}
   function updateStatistics() {
     const counts = countByL1(allSubmissions);
 
-    let duplicateCodes = 0;
     let uniqueCodes = 0;
+    let duplicateCodes = 0;
 
     counts.forEach(count => {
       if (count > 1) {
@@ -381,22 +948,20 @@ header{padding:22px 18px}
     });
 
     const goldCoastCount = allSubmissions.filter(
-      record => record.council_pledge === "Sydney + Gold Coast"
+      record =>
+        record.council_pledge === "Sydney + Gold Coast"
     ).length;
 
     $("totalCount").textContent = allSubmissions.length;
-
-    // Number of L1 codes appearing exactly once.
     $("uniqueCount").textContent = uniqueCodes;
-
-    // Number of L1 codes appearing more than once.
     $("duplicateCount").textContent = duplicateCodes;
-
     $("goldCoastCount").textContent = goldCoastCount;
   }
 
   function applyFilters() {
-    const search = $("searchInput").value.trim().toLowerCase();
+    const search =
+      $("searchInput").value.trim().toLowerCase();
+
     const channel = $("channelFilter").value;
     const council = $("councilFilter").value;
     const jan = $("janFilter").value;
@@ -416,6 +981,7 @@ header{padding:22px 18px}
       );
     });
 
+    currentPage = 1;
     renderTable();
   }
 
@@ -423,27 +989,122 @@ header{padding:22px 18px}
     const cell = document.createElement("td");
     cell.textContent = String(value ?? "");
     row.appendChild(cell);
+    return cell;
+  }
+
+  function formatDate(value) {
+    if (!value) return "";
+
+    return new Date(value).toLocaleString(
+      "en-IN",
+      { timeZone: "Asia/Kolkata" }
+    );
+  }
+
+  async function loadThumbnail(img, placeholder, record, generation) {
+    try {
+      const url = await getPhotoURL(record.id);
+
+      if (generation !== renderGeneration || !img.isConnected) {
+        return;
+      }
+
+      img.src = url;
+      img.hidden = false;
+      placeholder.hidden = true;
+
+    } catch (error) {
+      if (generation !== renderGeneration || !placeholder.isConnected) {
+        return;
+      }
+
+      placeholder.textContent = "Photo unavailable";
+      placeholder.title = error.message;
+    }
+  }
+
+  function createPhotoCell(row, record, generation) {
+    const cell = document.createElement("td");
+    cell.className = "photo-cell";
+
+    if (!record.picture_public_id) {
+      cell.textContent = "No photograph";
+      row.appendChild(cell);
+      return;
+    }
+
+    const placeholder = document.createElement("div");
+    placeholder.className = "photo-placeholder";
+    placeholder.textContent = "Loading photo...";
+
+    const img = document.createElement("img");
+    img.className = "photo-thumb";
+    img.alt = "Photograph for L1 Code " +
+      String(record.l1_code || "");
+    img.loading = "lazy";
+    img.hidden = true;
+
+    img.addEventListener("click", () => {
+      openPhotoModal(record);
+    });
+
+    const actions = document.createElement("div");
+    actions.className = "photo-actions";
+
+    const viewButton = document.createElement("button");
+    viewButton.type = "button";
+    viewButton.textContent = "View";
+    viewButton.addEventListener("click", () => {
+      openPhotoModal(record);
+    });
+
+    const downloadButton = document.createElement("button");
+    downloadButton.type = "button";
+    downloadButton.className = "secondary";
+    downloadButton.textContent = "Download";
+    downloadButton.addEventListener("click", () => {
+      downloadPhoto(record);
+    });
+
+    actions.appendChild(viewButton);
+    actions.appendChild(downloadButton);
+
+    cell.appendChild(placeholder);
+    cell.appendChild(img);
+    cell.appendChild(actions);
+
+    row.appendChild(cell);
+
+    loadThumbnail(img, placeholder, record, generation);
   }
 
   function renderTable() {
     $("submissionRows").replaceChildren();
 
+    renderGeneration++;
+    const generation = renderGeneration;
+
     const counts = countByL1(allSubmissions);
+
+    const totalPages = Math.max(
+      1,
+      Math.ceil(filteredSubmissions.length / PAGE_SIZE)
+    );
+
+    currentPage = Math.min(currentPage, totalPages);
+
+    const start = (currentPage - 1) * PAGE_SIZE;
+    const end = start + PAGE_SIZE;
+
+    const records = filteredSubmissions.slice(start, end);
 
     $("resultCount").textContent =
       filteredSubmissions.length + " matching submissions";
 
-    filteredSubmissions.slice(0, 200).forEach(record => {
+    records.forEach(record => {
       const row = document.createElement("tr");
 
-      const date = record.created_at
-        ? new Date(record.created_at).toLocaleString(
-            "en-IN",
-            { timeZone: "Asia/Kolkata" }
-          )
-        : "";
-
-      addCell(row, date);
+      addCell(row, formatDate(record.created_at));
       addCell(row, record.l1_code);
       addCell(row, record.l1_name);
       addCell(row, record.branch_name);
@@ -454,36 +1115,119 @@ header{padding:22px 18px}
       const statusCell = document.createElement("td");
       const badge = document.createElement("span");
 
-      const code = normalizeCode(record.l1_code);
-      const count = counts.get(code) || 0;
+      const status = duplicateLabel(record, counts);
 
       badge.className =
-        "badge " + (count > 1 ? "duplicate" : "unique");
+        "badge " +
+        (
+          status.startsWith("Duplicate")
+            ? "duplicate"
+            : status === "Unique"
+              ? "unique"
+              : "missing"
+        );
 
-      badge.textContent =
-        count > 1
-          ? "Duplicate (" + count + ")"
-          : "Unique";
+      badge.textContent = status;
 
       statusCell.appendChild(badge);
       row.appendChild(statusCell);
+
+      createPhotoCell(row, record, generation);
 
       addCell(row, record.id);
 
       $("submissionRows").appendChild(row);
     });
 
-    if (filteredSubmissions.length > 200) {
-      setStatus(
-        "Showing first 200 matching records. CSV includes all matching records."
-      );
+    $("pageInfo").textContent =
+      "Page " + currentPage + " of " + totalPages;
+
+    $("prevButton").disabled = currentPage <= 1;
+    $("nextButton").disabled = currentPage >= totalPages;
+  }
+
+  async function openPhotoModal(record) {
+    selectedPhotoRecord = record;
+
+    $("photoModal").classList.add("active");
+    document.body.classList.add("modal-open");
+
+    $("modalTitle").textContent =
+      "Photograph | " +
+      String(record.l1_code || "") +
+      " | " +
+      String(record.l1_name || "");
+
+    $("modalStatus").textContent = "Loading photograph...";
+    $("modalStatus").className = "status";
+
+    $("modalImage").hidden = true;
+    $("modalImage").removeAttribute("src");
+
+    try {
+      const url = await getPhotoURL(record.id);
+
+      if (selectedPhotoRecord?.id !== record.id) return;
+
+      $("modalImage").src = url;
+      $("modalImage").hidden = false;
+      $("modalStatus").textContent = "";
+
+    } catch (error) {
+      if (selectedPhotoRecord?.id !== record.id) return;
+
+      $("modalStatus").textContent = error.message;
+      $("modalStatus").className = "status error";
+    }
+  }
+
+  function closePhotoModal() {
+    selectedPhotoRecord = null;
+
+    $("photoModal").classList.remove("active");
+    document.body.classList.remove("modal-open");
+
+    $("modalImage").removeAttribute("src");
+    $("modalImage").hidden = true;
+  }
+
+  async function downloadPhoto(record) {
+    try {
+      const blob = await fetchPhoto(record.id, true);
+
+      const extension =
+        blob.type === "image/png"
+          ? "png"
+          : blob.type === "image/webp"
+            ? "webp"
+            : "jpg";
+
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.download =
+        "Council_2027_" +
+        normalizeCode(record.l1_code || "L1") +
+        "_" +
+        record.id +
+        "." +
+        extension;
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    } catch (error) {
+      alert("Photo download failed: " + error.message);
     }
   }
 
   function csvValue(value) {
     let text = String(value ?? "");
 
-    // Prevent spreadsheet formula execution from user-entered fields.
     if (/^\s*[=+\-@]/.test(text)) {
       text = "'" + text;
     }
@@ -507,23 +1251,18 @@ header{padding:22px 18px}
       "Photograph Public ID"
     ];
 
-    const rows = filteredSubmissions.map(record => {
-      const code = normalizeCode(record.l1_code);
-      const count = counts.get(code) || 0;
-
-      return [
-        record.id,
-        record.created_at,
-        record.l1_code,
-        record.l1_name,
-        record.branch_name,
-        record.channel_name,
-        record.council_pledge,
-        record.jan27_pledge,
-        count > 1 ? "Duplicate" : "Unique",
-        record.picture_public_id
-      ];
-    });
+    const rows = filteredSubmissions.map(record => [
+      record.id,
+      record.created_at,
+      record.l1_code,
+      record.l1_name,
+      record.branch_name,
+      record.channel_name,
+      record.council_pledge,
+      record.jan27_pledge,
+      duplicateLabel(record, counts),
+      record.picture_public_id
+    ]);
 
     const csv = [
       headers.map(csvValue).join(","),
@@ -545,7 +1284,7 @@ header{padding:22px 18px}
     link.click();
     link.remove();
 
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   $("loginForm").addEventListener("submit", async event => {
@@ -565,9 +1304,13 @@ header{padding:22px 18px}
         });
 
       if (error) throw error;
+
       if (!data.session) {
         throw new Error("Login session was not created.");
       }
+
+      $("password").value = "";
+      $("loginMessage").textContent = "";
 
       showDashboard();
       await loadSubmissions();
@@ -581,8 +1324,11 @@ header{padding:22px 18px}
   });
 
   $("logoutButton").addEventListener("click", async () => {
-    await client.auth.signOut();
-    showLogin();
+    try {
+      await client.auth.signOut();
+    } finally {
+      showLogin();
+    }
   });
 
   $("refreshButton").addEventListener("click", loadSubmissions);
@@ -607,6 +1353,44 @@ header{padding:22px 18px}
     element.addEventListener("change", applyFilters);
   });
 
+  $("prevButton").addEventListener("click", () => {
+    if (currentPage > 1) {
+      currentPage--;
+      renderTable();
+    }
+  });
+
+  $("nextButton").addEventListener("click", () => {
+    const totalPages = Math.ceil(
+      filteredSubmissions.length / PAGE_SIZE
+    );
+
+    if (currentPage < totalPages) {
+      currentPage++;
+      renderTable();
+    }
+  });
+
+  $("closeModalButton").addEventListener("click", closePhotoModal);
+
+  $("photoModal").addEventListener("click", event => {
+    if (event.target === $("photoModal")) {
+      closePhotoModal();
+    }
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closePhotoModal();
+    }
+  });
+
+  $("modalDownloadButton").addEventListener("click", () => {
+    if (selectedPhotoRecord) {
+      downloadPhoto(selectedPhotoRecord);
+    }
+  });
+
   (async function initialize() {
     try {
       const session = await getSession();
@@ -617,6 +1401,7 @@ header{padding:22px 18px}
       } else {
         showLogin();
       }
+
     } catch (error) {
       console.error(error);
       showLogin();
