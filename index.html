@@ -2,607 +2,748 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
+<meta charset="UTF-8">
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
 
-  <title>
-    Pledge Registration - Council 2027 & Jan'27
-  </title>
+<title>Council 2027 | Pledge Registration</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    body {
-      margin: 0;
-      padding: 20px;
-      background: #f3f6fb;
-      font-family: Arial, Helvetica, sans-serif;
-      color: #243047;
-    }
+body {
+  margin: 0;
+  padding: 20px;
+  background: #f3f6fb;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #243047;
+}
 
-    .container {
-      max-width: 680px;
-      margin: 25px auto;
-      background: white;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 6px 24px rgba(0,0,0,0.08);
-    }
+.container {
+  max-width: 680px;
+  margin: 25px auto;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(0,0,0,.08);
+}
 
-    .header {
-      background: linear-gradient(
-        135deg,
-        #123a76,
-        #245aa4
-      );
-      color: white;
-      padding: 32px;
-    }
+.header {
+  background: linear-gradient(135deg,#123a76,#245aa4);
+  color: white;
+  padding: 32px;
+}
 
-    .header h1 {
-      font-size: 27px;
-      margin: 0 0 10px;
-    }
+.header h1 {
+  font-size: 27px;
+  margin: 0 0 10px;
+}
 
-    .header p {
-      line-height: 1.6;
-      margin: 0;
-      opacity: 0.95;
-    }
+.header p {
+  line-height: 1.6;
+  margin: 0;
+  opacity: .95;
+}
 
-    form {
-      padding: 30px;
-    }
+form {
+  padding: 30px;
+}
 
-    .section {
-      margin-bottom: 30px;
-    }
+.section {
+  margin-bottom: 30px;
+}
 
-    .section h2 {
-      font-size: 19px;
-      color: #173b78;
-      border-bottom: 1px solid #e5e7eb;
-      padding-bottom: 12px;
-      margin-bottom: 20px;
-    }
+.section h2 {
+  font-size: 19px;
+  color: #173b78;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
 
-    label {
-      display: block;
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 7px;
-      margin-top: 18px;
-    }
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 7px;
+  margin-top: 18px;
+}
 
-    input,
-    select {
-      display: block;
-      width: 100%;
-      padding: 13px;
-      font-size: 16px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      background: white;
-    }
+input,
+select {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  font-size: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+}
 
-    input:focus,
-    select:focus {
-      outline: none;
-      border-color: #245aa4;
-      box-shadow: 0 0 0 3px rgba(36,90,164,0.12);
-    }
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #245aa4;
+  box-shadow: 0 0 0 3px rgba(36,90,164,.12);
+}
 
-    .required {
-      color: #d92d20;
-    }
+.required {
+  color: #d92d20;
+}
 
-    .note {
-      background: #edf4ff;
-      border-left: 4px solid #245aa4;
-      padding: 15px;
-      border-radius: 6px;
-      font-size: 14px;
-      line-height: 1.6;
-      margin-bottom: 18px;
-    }
+.note {
+  background: #edf4ff;
+  border-left: 4px solid #245aa4;
+  padding: 15px;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
 
-    .field-hint {
-      color: #667085;
-      font-size: 12px;
-      margin-top: 6px;
-    }
+.field-hint,
+.file-info {
+  font-size: 12px;
+  color: #667085;
+  margin-top: 8px;
+}
 
-    .file-info {
-      font-size: 12px;
-      color: #667085;
-      margin-top: 8px;
-    }
+#preview {
+  display: none;
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  margin-top: 15px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
 
-    #preview {
-      display: none;
-      width: 100%;
-      max-height: 320px;
-      object-fit: contain;
-      margin-top: 15px;
-      border-radius: 8px;
-      border: 1px solid #e5e7eb;
-    }
+.remove-btn {
+  display: none;
+  background: white;
+  color: #b42318;
+  border: 1px solid #fda29b;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
 
-    .remove-btn {
-      display: none;
-      background: #fff;
-      color: #b42318;
-      border: 1px solid #fda29b;
-      margin-top: 12px;
-      padding: 10px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
+.submit-btn {
+  width: 100%;
+  background: #173b78;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 16px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
 
-    .submit-btn {
-      width: 100%;
-      background: #173b78;
-      color: white;
-      border: none;
-      border-radius: 9px;
-      padding: 16px;
-      font-size: 17px;
-      font-weight: bold;
-      cursor: pointer;
-    }
+.submit-btn:hover {
+  background: #245aa4;
+}
 
-    .submit-btn:hover {
-      background: #245aa4;
-    }
+.submit-btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
 
-    .submit-btn:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
+.compression-status {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #173b78;
+}
 
-    .footer {
-      text-align: center;
-      color: #98a2b3;
-      font-size: 12px;
-      padding: 0 20px 25px;
-    }
+.success {
+  color: #137a49;
+}
 
-    @media (max-width: 600px) {
-      body {
-        padding: 10px;
-      }
+.error {
+  color: #b42318;
+}
 
-      .container {
-        margin: 0 auto;
-      }
+.footer {
+  text-align: center;
+  color: #98a2b3;
+  font-size: 12px;
+  padding: 0 20px 25px;
+}
 
-      .header {
-        padding: 25px 20px;
-      }
+@media(max-width:600px) {
+  body {
+    padding: 10px;
+  }
 
-      .header h1 {
-        font-size: 23px;
-      }
+  .container {
+    margin: 0 auto;
+  }
 
-      form {
-        padding: 20px;
-      }
-    }
-  </style>
+  .header {
+    padding: 25px 20px;
+  }
 
+  .header h1 {
+    font-size: 23px;
+  }
+
+  form {
+    padding: 20px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <div class="container">
+<div class="container">
 
-    <div class="header">
+  <div class="header">
 
-      <h1>Pledge Registration</h1>
+    <h1>Pledge Registration</h1>
 
-      <p>
-        Council 2027 & Jan'27 Initiative
-      </p>
+    <p>Council 2027 & Jan'27 Initiative</p>
 
-      <p style="margin-top:12px;font-size:14px;">
-        Please fill in the details below and submit
-        your pledge selections along with the
-        required photograph.
-      </p>
-
-    </div>
-
-    <form
-      id="pledgeForm"
-      action="https://sdzfxzkrettuhzizowax.supabase.co/functions/v1/hyper-service"
-      method="POST"
-      enctype="multipart/form-data"
-    >
-
-      <input
-        type="hidden"
-        name="submission_id"
-        id="submission_id"
-      >
-
-      <!-- SECTION A -->
-
-      <div class="section">
-
-        <h2>Section A: Respondent Details</h2>
-
-        <!-- L1 CODE: NUMBERS ONLY -->
-
-        <label for="l1_code">
-          1. L1 Code
-          <span class="required">*</span>
-        </label>
-
-        <input
-          id="l1_code"
-          name="l1_code"
-          type="text"
-          inputmode="numeric"
-          pattern="[0-9]+"
-          maxlength="20"
-          title="Please enter numbers only"
-          autocomplete="off"
-          required
-        >
-
-        <div class="field-hint">
-          Numbers only. Letters and special characters are not allowed.
-        </div>
-
-        <!-- L1 NAME -->
-
-        <label for="l1_name">
-          2. L1 Name
-          <span class="required">*</span>
-        </label>
-
-        <input
-          id="l1_name"
-          name="l1_name"
-          type="text"
-          maxlength="200"
-          required
-        >
-
-        <!-- BRANCH NAME -->
-
-        <label for="branch_name">
-          3. Branch Name
-          <span class="required">*</span>
-        </label>
-
-        <input
-          id="branch_name"
-          name="branch_name"
-          type="text"
-          maxlength="200"
-          required
-        >
-
-        <!-- CHANNEL DROPDOWN -->
-
-        <label for="channel_name">
-          4. Channel Name
-          <span class="required">*</span>
-        </label>
-
-        <select
-          id="channel_name"
-          name="channel_name"
-          required
-        >
-
-          <option value="" selected disabled>
-            Select Your Channel
-          </option>
-
-          <option value="Agency Growth">
-            Agency Growth
-          </option>
-
-          <option value="Agency Navjivan">
-            Agency Navjivan
-          </option>
-
-          <option value="Agency ST">
-            Agency ST
-          </option>
-
-        </select>
-
-      </div>
-
-      <!-- SECTION B -->
-
-      <div class="section">
-
-        <h2>Section B: Pledge Selection</h2>
-
-        <label for="council_pledge">
-          5. I Pledge for (Council - 2027)
-          <span class="required">*</span>
-        </label>
-
-        <select
-          id="council_pledge"
-          name="council_pledge"
-          required
-        >
-
-          <option value="" selected disabled>
-            Select your pledge
-          </option>
-
-          <option value="Sydney">
-            Sydney
-          </option>
-
-          <option value="Sydney + Gold Coast">
-            Sydney + Gold Coast
-          </option>
-
-        </select>
-
-        <label for="jan27_pledge">
-          6. I Pledge for (Jan'27 Initiative)
-          <span class="required">*</span>
-        </label>
-
-        <select
-          id="jan27_pledge"
-          name="jan27_pledge"
-          required
-        >
-
-          <option value="" selected disabled>
-            Select your pledge
-          </option>
-
-          <option value="Dubai (Co-pay @ 10k)">
-            Dubai (Co-pay @ 10k)
-          </option>
-
-          <option value="Dubai (Fully Sponsored)">
-            Dubai (Fully Sponsored)
-          </option>
-
-          <option value="Dubai (2 Seats - Fully Sponsored)">
-            Dubai (2 Seats - Fully Sponsored)
-          </option>
-
-        </select>
-
-      </div>
-
-      <!-- SECTION C -->
-
-      <div class="section">
-
-        <h2>Section C: Photograph Upload</h2>
-
-        <div class="note">
-
-          <strong>Photograph Instructions</strong>
-
-          <br><br>
-
-          Please upload a clear picture – You and your L1
-          holding the Pledge Card, with your Pledge
-          Selection clearly visible.
-
-        </div>
-
-        <label for="photo">
-          7. Upload Picture Here
-          <span class="required">*</span>
-        </label>
-
-        <input
-          id="photo"
-          name="photo"
-          type="file"
-          accept=".jpg,.jpeg,.png,image/jpeg,image/png"
-          required
-        >
-
-        <div class="file-info">
-          Accepted formats: JPG, JPEG, PNG.
-          Maximum photograph size: 10 MB.
-        </div>
-
-        <img
-          id="preview"
-          alt="Selected photograph preview"
-        >
-
-        <button
-          type="button"
-          id="removePhoto"
-          class="remove-btn"
-        >
-          Remove Photograph
-        </button>
-
-      </div>
-
-      <!-- SUBMIT -->
-
-      <button
-        type="submit"
-        class="submit-btn"
-        id="submitPledge"
-      >
-        Submit Pledge
-      </button>
-
-    </form>
-
-    <div class="footer">
-      Council 2027 & Jan'27 Initiative
-    </div>
+    <p style="margin-top:12px;font-size:14px;">
+      Please fill in the details below and submit
+      your pledge selections along with the
+      required photograph.
+    </p>
 
   </div>
 
-  <script>
-    (function () {
-      "use strict";
+  <form
+    id="pledgeForm"
+    action="https://sdzfxzkrettuhzizowax.supabase.co/functions/v1/hyper-service"
+    method="POST"
+    enctype="multipart/form-data"
+  >
 
-      const form =
-        document.getElementById("pledgeForm");
+    <input
+      type="hidden"
+      name="submission_id"
+      id="submission_id"
+    >
 
-      const l1CodeInput =
-        document.getElementById("l1_code");
+    <!-- SECTION A -->
 
-      const photoInput =
-        document.getElementById("photo");
+    <div class="section">
 
-      const preview =
-        document.getElementById("preview");
+      <h2>Section A: Respondent Details</h2>
 
-      const removeButton =
-        document.getElementById("removePhoto");
+      <label for="l1_code">
+        1. L1 Code <span class="required">*</span>
+      </label>
 
-      const submitButton =
-        document.getElementById("submitPledge");
+      <input
+        id="l1_code"
+        name="l1_code"
+        type="text"
+        inputmode="numeric"
+        pattern="[0-9]+"
+        maxlength="20"
+        title="Numbers only"
+        required
+      >
 
-      let previewUrl = null;
+      <div class="field-hint">
+        Enter numbers only.
+      </div>
 
-      // Generate a unique ID for each submission.
-      document.getElementById("submission_id").value =
-        crypto.randomUUID();
+      <label for="l1_name">
+        2. L1 Name <span class="required">*</span>
+      </label>
 
-      /*
-       * L1 CODE VALIDATION
-       *
-       * Allow digits 0-9 only.
-       * Preserve leading zeros.
-       */
+      <input
+        id="l1_name"
+        name="l1_name"
+        type="text"
+        maxlength="200"
+        required
+      >
 
-      l1CodeInput.addEventListener("input", function () {
-        const cleaned = this.value.replace(/[^0-9]/g, "");
+      <label for="branch_name">
+        3. Branch Name <span class="required">*</span>
+      </label>
 
-        if (this.value !== cleaned) {
-          this.value = cleaned;
-        }
+      <input
+        id="branch_name"
+        name="branch_name"
+        type="text"
+        maxlength="200"
+        required
+      >
+
+      <label for="channel_name">
+        4. Channel Name <span class="required">*</span>
+      </label>
+
+      <select
+        id="channel_name"
+        name="channel_name"
+        required
+      >
+
+        <option value="" selected disabled>
+          Select Your Channel
+        </option>
+
+        <option value="Agency Growth">
+          Agency Growth
+        </option>
+
+        <option value="Agency Navjivan">
+          Agency Navjivan
+        </option>
+
+        <option value="Agency ST">
+          Agency ST
+        </option>
+
+      </select>
+
+    </div>
+
+    <!-- SECTION B -->
+
+    <div class="section">
+
+      <h2>Section B: Pledge Selection</h2>
+
+      <label for="council_pledge">
+        5. I Pledge for (Council - 2027)
+        <span class="required">*</span>
+      </label>
+
+      <select
+        id="council_pledge"
+        name="council_pledge"
+        required
+      >
+
+        <option value="" selected disabled>
+          Select your pledge
+        </option>
+
+        <option value="Sydney">
+          Sydney
+        </option>
+
+        <option value="Sydney + Gold Coast">
+          Sydney + Gold Coast
+        </option>
+
+      </select>
+
+      <label for="jan27_pledge">
+        6. I Pledge for (Jan'27 Initiative)
+        <span class="required">*</span>
+      </label>
+
+      <select
+        id="jan27_pledge"
+        name="jan27_pledge"
+        required
+      >
+
+        <option value="" selected disabled>
+          Select your pledge
+        </option>
+
+        <option value="Dubai (Co-pay @ 10k)">
+          Dubai (Co-pay @ 10k)
+        </option>
+
+        <option value="Dubai (Fully Sponsored)">
+          Dubai (Fully Sponsored)
+        </option>
+
+        <option value="Dubai (2 Seats - Fully Sponsored)">
+          Dubai (2 Seats - Fully Sponsored)
+        </option>
+
+      </select>
+
+    </div>
+
+    <!-- SECTION C -->
+
+    <div class="section">
+
+      <h2>Section C: Photograph Upload</h2>
+
+      <div class="note">
+
+        <strong>Photograph Instructions</strong>
+
+        <br><br>
+
+        Please upload a clear picture – You and your L1
+        holding the Pledge Card, with your Pledge
+        Selection clearly visible.
+
+      </div>
+
+      <label for="photo">
+        7. Upload Picture Here
+        <span class="required">*</span>
+      </label>
+
+      <input
+        id="photo"
+        name="photo"
+        type="file"
+        accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+        required
+      >
+
+      <div class="file-info">
+        Accepted formats: JPG, JPEG, PNG.
+        Maximum original photograph size: 10 MB.
+        The website will automatically compress the image.
+      </div>
+
+      <div
+        id="compressionStatus"
+        class="compression-status"
+        role="status"
+        aria-live="polite"
+      ></div>
+
+      <img
+        id="preview"
+        alt="Compressed photograph preview"
+      >
+
+      <button
+        type="button"
+        id="removePhoto"
+        class="remove-btn"
+      >
+        Remove Photograph
+      </button>
+
+    </div>
+
+    <button
+      type="submit"
+      class="submit-btn"
+      id="submitPledge"
+    >
+      Submit Pledge
+    </button>
+
+  </form>
+
+  <div class="footer">
+    Council 2027 & Jan'27 Initiative
+  </div>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const form = document.getElementById("pledgeForm");
+  const photoInput = document.getElementById("photo");
+  const preview = document.getElementById("preview");
+  const removeButton = document.getElementById("removePhoto");
+  const submitButton = document.getElementById("submitPledge");
+  const compressionStatus =
+    document.getElementById("compressionStatus");
+  const l1CodeInput = document.getElementById("l1_code");
+
+  const MAX_ORIGINAL_SIZE = 10 * 1024 * 1024;
+  const TARGET_SIZE = 1 * 1024 * 1024;
+  const MAX_DIMENSION = 1600;
+
+  let previewUrl = null;
+  let compressedFile = null;
+  let processing = false;
+  let selectionVersion = 0;
+
+  document.getElementById("submission_id").value =
+    crypto.randomUUID();
+
+  /*
+   * L1 CODE: NUMBERS ONLY
+   */
+
+  l1CodeInput.addEventListener("input", function () {
+    this.value = this.value.replace(/[^0-9]/g, "");
+  });
+
+  /*
+   * IMAGE COMPRESSION
+   */
+
+  function formatSize(bytes) {
+    return (bytes / 1024).toFixed(1) + " KB";
+  }
+
+  function setCompressionStatus(message, type = "") {
+    compressionStatus.textContent = message;
+    compressionStatus.className =
+      "compression-status " + type;
+  }
+
+  function clearPreview() {
+    if (previewUrl) {
+      URL.revokeObjectURL(previewUrl);
+      previewUrl = null;
+    }
+
+    preview.removeAttribute("src");
+    preview.style.display = "none";
+    removeButton.style.display = "none";
+  }
+
+  function updateSubmitButton() {
+    submitButton.disabled = processing;
+    submitButton.textContent =
+      processing ? "Compressing Photograph..." : "Submit Pledge";
+  }
+
+  function canvasToBlob(canvas, quality) {
+    return new Promise((resolve, reject) => {
+      canvas.toBlob(
+        blob => {
+          if (blob) resolve(blob);
+          else reject(new Error("Image compression failed."));
+        },
+        "image/jpeg",
+        quality
+      );
+    });
+  }
+
+  async function compressImage(file) {
+    const imageUrl = URL.createObjectURL(file);
+    const image = new Image();
+
+    try {
+      await new Promise((resolve, reject) => {
+        image.onload = resolve;
+        image.onerror = () =>
+          reject(new Error("Unable to read the selected image."));
+        image.src = imageUrl;
       });
 
-      /*
-       * PHOTO PREVIEW
-       */
+      const scale = Math.min(
+        1,
+        MAX_DIMENSION / Math.max(
+          image.naturalWidth,
+          image.naturalHeight
+        )
+      );
 
-      function clearPreview() {
-        if (previewUrl) {
-          URL.revokeObjectURL(previewUrl);
-          previewUrl = null;
-        }
+      const width = Math.max(
+        1,
+        Math.round(image.naturalWidth * scale)
+      );
 
-        preview.removeAttribute("src");
-        preview.style.display = "none";
+      const height = Math.max(
+        1,
+        Math.round(image.naturalHeight * scale)
+      );
 
-        removeButton.style.display = "none";
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+
+      const ctx = canvas.getContext("2d");
+
+      if (!ctx) {
+        throw new Error("Image processing is not supported.");
       }
 
-      photoInput.addEventListener("change", function () {
-        clearPreview();
+      // White background prevents transparent PNG
+      // areas from turning black in JPEG.
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, width, height);
 
-        const file = this.files[0];
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
 
-        if (!file) return;
+      ctx.drawImage(image, 0, 0, width, height);
 
-        if (
-          !["image/jpeg", "image/png"].includes(file.type)
-        ) {
-          alert("Please select a JPG or PNG photograph.");
-          this.value = "";
-          return;
+      let quality = 0.80;
+      let blob = await canvasToBlob(canvas, quality);
+
+      // Reduce quality gradually if still above 1 MB.
+      while (blob.size > TARGET_SIZE && quality > 0.60) {
+        quality = Math.max(0.60, quality - 0.05);
+        blob = await canvasToBlob(canvas, quality);
+      }
+
+      if (blob.size > TARGET_SIZE) {
+        throw new Error(
+          "Photograph is still over 1 MB. Please choose a smaller image."
+        );
+      }
+
+      return new File(
+        [blob],
+        "pledge-photo.jpg",
+        {
+          type: "image/jpeg",
+          lastModified: Date.now()
         }
+      );
 
-        if (
-          file.size === 0 ||
-          file.size > 10 * 1024 * 1024
-        ) {
-          alert(
-            "Photograph must be greater than 0 bytes and 10 MB or smaller."
-          );
-          this.value = "";
-          return;
-        }
+    } finally {
+      URL.revokeObjectURL(imageUrl);
+    }
+  }
 
-        previewUrl = URL.createObjectURL(file);
+  /*
+   * HANDLE PHOTO SELECTION
+   */
 
-        preview.src = previewUrl;
-        preview.style.display = "block";
+  photoInput.addEventListener("change", async function () {
+    const version = ++selectionVersion;
 
-        removeButton.style.display = "inline-block";
-      });
+    clearPreview();
+    compressedFile = null;
 
-      removeButton.addEventListener("click", function () {
-        photoInput.value = "";
-        clearPreview();
-      });
+    const file = this.files[0];
 
-      /*
-       * SUBMISSION VALIDATION
-       */
+    if (!file) {
+      setCompressionStatus("");
+      return;
+    }
 
-      form.addEventListener("submit", function (event) {
+    if (!["image/jpeg", "image/png"].includes(file.type)) {
+      this.value = "";
+      setCompressionStatus(
+        "Please select a JPG or PNG photograph.",
+        "error"
+      );
+      return;
+    }
 
-        // Check L1 Code again before submission.
-        if (!/^[0-9]+$/.test(l1CodeInput.value)) {
-          event.preventDefault();
+    if (file.size === 0 || file.size > MAX_ORIGINAL_SIZE) {
+      this.value = "";
+      setCompressionStatus(
+        "Original photograph must be 10 MB or smaller.",
+        "error"
+      );
+      return;
+    }
 
-          alert("L1 Code must contain numbers only.");
+    processing = true;
+    updateSubmitButton();
 
-          l1CodeInput.focus();
-          return;
-        }
+    setCompressionStatus("Compressing photograph...");
 
-        // Check all required form fields.
-        if (!form.reportValidity()) {
-          event.preventDefault();
-          return;
-        }
+    try {
+      const result = await compressImage(file);
 
-        // Confirm photograph is selected.
-        if (!photoInput.files.length) {
-          event.preventDefault();
+      if (version !== selectionVersion) return;
 
-          alert("Please upload your pledge photograph.");
-          return;
-        }
+      compressedFile = result;
 
-        const file = photoInput.files[0];
+      // Replace the original file in the upload field.
+      const transfer = new DataTransfer();
+      transfer.items.add(compressedFile);
+      photoInput.files = transfer.files;
 
-        if (
-          !["image/jpeg", "image/png"].includes(file.type) ||
-          file.size === 0 ||
-          file.size > 10 * 1024 * 1024
-        ) {
-          event.preventDefault();
+      previewUrl = URL.createObjectURL(compressedFile);
+      preview.src = previewUrl;
+      preview.style.display = "block";
+      removeButton.style.display = "inline-block";
 
-          alert("Please select a valid JPG or PNG photograph up to 10 MB.");
-          return;
-        }
+      const saving = Math.max(
+        0,
+        (1 - compressedFile.size / file.size) * 100
+      );
 
-        // Prevent accidental double submission.
-        submitButton.disabled = true;
-        submitButton.textContent = "Submitting...";
+      setCompressionStatus(
+        "✅ Photograph ready! Original: " +
+        formatSize(file.size) +
+        " | Compressed: " +
+        formatSize(compressedFile.size) +
+        " | Reduction: " +
+        saving.toFixed(0) + "%",
+        "success"
+      );
 
-      });
+    } catch (error) {
+      if (version !== selectionVersion) return;
 
-    })();
-  </script>
+      photoInput.value = "";
+      compressedFile = null;
+      clearPreview();
+
+      setCompressionStatus(error.message, "error");
+
+    } finally {
+      if (version === selectionVersion) {
+        processing = false;
+        updateSubmitButton();
+      }
+    }
+  });
+
+  /*
+   * REMOVE PHOTO
+   */
+
+  removeButton.addEventListener("click", function () {
+    selectionVersion++;
+
+    photoInput.value = "";
+    compressedFile = null;
+    processing = false;
+
+    clearPreview();
+    setCompressionStatus("");
+    updateSubmitButton();
+  });
+
+  /*
+   * FORM SUBMISSION
+   */
+
+  form.addEventListener("submit", function (event) {
+
+    if (processing) {
+      event.preventDefault();
+      alert("Please wait for photograph compression.");
+      return;
+    }
+
+    if (!compressedFile) {
+      event.preventDefault();
+      alert("Please select a valid photograph.");
+      return;
+    }
+
+    if (!/^[0-9]+$/.test(l1CodeInput.value)) {
+      event.preventDefault();
+      alert("L1 Code must contain numbers only.");
+      l1CodeInput.focus();
+      return;
+    }
+
+    if (!form.reportValidity()) {
+      event.preventDefault();
+      return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+
+  });
+
+})();
+</script>
 
 </body>
 </html>
