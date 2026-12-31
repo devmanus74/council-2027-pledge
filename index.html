@@ -112,6 +112,12 @@
       margin-bottom: 18px;
     }
 
+    .field-hint {
+      color: #667085;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
     .file-info {
       font-size: 12px;
       color: #667085;
@@ -153,6 +159,11 @@
 
     .submit-btn:hover {
       background: #245aa4;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
     .footer {
@@ -220,24 +231,40 @@
         id="submission_id"
       >
 
+      <!-- SECTION A -->
+
       <div class="section">
 
         <h2>Section A: Respondent Details</h2>
 
+        <!-- L1 CODE: NUMBERS ONLY -->
+
         <label for="l1_code">
-          1. L1 Code <span class="required">*</span>
+          1. L1 Code
+          <span class="required">*</span>
         </label>
 
         <input
           id="l1_code"
           name="l1_code"
           type="text"
-          maxlength="200"
+          inputmode="numeric"
+          pattern="[0-9]+"
+          maxlength="20"
+          title="Please enter numbers only"
+          autocomplete="off"
           required
         >
 
+        <div class="field-hint">
+          Numbers only. Letters and special characters are not allowed.
+        </div>
+
+        <!-- L1 NAME -->
+
         <label for="l1_name">
-          2. L1 Name <span class="required">*</span>
+          2. L1 Name
+          <span class="required">*</span>
         </label>
 
         <input
@@ -248,8 +275,11 @@
           required
         >
 
+        <!-- BRANCH NAME -->
+
         <label for="branch_name">
-          3. Branch Name <span class="required">*</span>
+          3. Branch Name
+          <span class="required">*</span>
         </label>
 
         <input
@@ -260,19 +290,40 @@
           required
         >
 
+        <!-- CHANNEL DROPDOWN -->
+
         <label for="channel_name">
-          4. Channel Name <span class="required">*</span>
+          4. Channel Name
+          <span class="required">*</span>
         </label>
 
-        <input
+        <select
           id="channel_name"
           name="channel_name"
-          type="text"
-          maxlength="200"
           required
         >
 
+          <option value="" selected disabled>
+            Select Your Channel
+          </option>
+
+          <option value="Agency Growth">
+            Agency Growth
+          </option>
+
+          <option value="Agency Navjivan">
+            Agency Navjivan
+          </option>
+
+          <option value="Agency ST">
+            Agency ST
+          </option>
+
+        </select>
+
       </div>
+
+      <!-- SECTION B -->
 
       <div class="section">
 
@@ -288,11 +339,19 @@
           name="council_pledge"
           required
         >
-          <option value="">Select your pledge</option>
-          <option value="Sydney">Sydney</option>
+
+          <option value="" selected disabled>
+            Select your pledge
+          </option>
+
+          <option value="Sydney">
+            Sydney
+          </option>
+
           <option value="Sydney + Gold Coast">
             Sydney + Gold Coast
           </option>
+
         </select>
 
         <label for="jan27_pledge">
@@ -305,7 +364,10 @@
           name="jan27_pledge"
           required
         >
-          <option value="">Select your pledge</option>
+
+          <option value="" selected disabled>
+            Select your pledge
+          </option>
 
           <option value="Dubai (Co-pay @ 10k)">
             Dubai (Co-pay @ 10k)
@@ -318,20 +380,27 @@
           <option value="Dubai (2 Seats - Fully Sponsored)">
             Dubai (2 Seats - Fully Sponsored)
           </option>
+
         </select>
 
       </div>
+
+      <!-- SECTION C -->
 
       <div class="section">
 
         <h2>Section C: Photograph Upload</h2>
 
         <div class="note">
+
           <strong>Photograph Instructions</strong>
+
           <br><br>
+
           Please upload a clear picture – You and your L1
           holding the Pledge Card, with your Pledge
           Selection clearly visible.
+
         </div>
 
         <label for="photo">
@@ -367,6 +436,8 @@
 
       </div>
 
+      <!-- SUBMIT -->
+
       <button
         type="submit"
         class="submit-btn"
@@ -384,82 +455,153 @@
   </div>
 
   <script>
-    const form = document.getElementById("pledgeForm");
+    (function () {
+      "use strict";
 
-    const photoInput = document.getElementById("photo");
+      const form =
+        document.getElementById("pledgeForm");
 
-    const preview = document.getElementById("preview");
+      const l1CodeInput =
+        document.getElementById("l1_code");
 
-    const removeButton =
-      document.getElementById("removePhoto");
+      const photoInput =
+        document.getElementById("photo");
 
-    const submitButton =
-      document.getElementById("submitPledge");
+      const preview =
+        document.getElementById("preview");
 
-    let previewUrl = null;
+      const removeButton =
+        document.getElementById("removePhoto");
 
-    document.getElementById("submission_id").value =
-      crypto.randomUUID();
+      const submitButton =
+        document.getElementById("submitPledge");
 
-    function clearPreview() {
-      if (previewUrl) {
-        URL.revokeObjectURL(previewUrl);
-        previewUrl = null;
+      let previewUrl = null;
+
+      // Generate a unique ID for each submission.
+      document.getElementById("submission_id").value =
+        crypto.randomUUID();
+
+      /*
+       * L1 CODE VALIDATION
+       *
+       * Allow digits 0-9 only.
+       * Preserve leading zeros.
+       */
+
+      l1CodeInput.addEventListener("input", function () {
+        const cleaned = this.value.replace(/[^0-9]/g, "");
+
+        if (this.value !== cleaned) {
+          this.value = cleaned;
+        }
+      });
+
+      /*
+       * PHOTO PREVIEW
+       */
+
+      function clearPreview() {
+        if (previewUrl) {
+          URL.revokeObjectURL(previewUrl);
+          previewUrl = null;
+        }
+
+        preview.removeAttribute("src");
+        preview.style.display = "none";
+
+        removeButton.style.display = "none";
       }
 
-      preview.removeAttribute("src");
-      preview.style.display = "none";
+      photoInput.addEventListener("change", function () {
+        clearPreview();
 
-      removeButton.style.display = "none";
-    }
+        const file = this.files[0];
 
-    photoInput.addEventListener("change", function () {
-      clearPreview();
+        if (!file) return;
 
-      const file = this.files[0];
+        if (
+          !["image/jpeg", "image/png"].includes(file.type)
+        ) {
+          alert("Please select a JPG or PNG photograph.");
+          this.value = "";
+          return;
+        }
 
-      if (!file) return;
+        if (
+          file.size === 0 ||
+          file.size > 10 * 1024 * 1024
+        ) {
+          alert(
+            "Photograph must be greater than 0 bytes and 10 MB or smaller."
+          );
+          this.value = "";
+          return;
+        }
 
-      if (!["image/jpeg", "image/png"].includes(file.type)) {
-        alert("Please select a JPG or PNG photograph.");
-        this.value = "";
-        return;
-      }
+        previewUrl = URL.createObjectURL(file);
 
-      if (file.size > 10 * 1024 * 1024) {
-        alert("Photograph must be 10 MB or smaller.");
-        this.value = "";
-        return;
-      }
+        preview.src = previewUrl;
+        preview.style.display = "block";
 
-      previewUrl = URL.createObjectURL(file);
+        removeButton.style.display = "inline-block";
+      });
 
-      preview.src = previewUrl;
-      preview.style.display = "block";
+      removeButton.addEventListener("click", function () {
+        photoInput.value = "";
+        clearPreview();
+      });
 
-      removeButton.style.display = "inline-block";
-    });
+      /*
+       * SUBMISSION VALIDATION
+       */
 
-    removeButton.addEventListener("click", function () {
-      photoInput.value = "";
-      clearPreview();
-    });
+      form.addEventListener("submit", function (event) {
 
-    form.addEventListener("submit", function (event) {
-      if (!form.reportValidity()) {
-        event.preventDefault();
-        return;
-      }
+        // Check L1 Code again before submission.
+        if (!/^[0-9]+$/.test(l1CodeInput.value)) {
+          event.preventDefault();
 
-      if (!photoInput.files.length) {
-        event.preventDefault();
-        alert("Please upload your pledge photograph.");
-        return;
-      }
+          alert("L1 Code must contain numbers only.");
 
-      submitButton.disabled = true;
-      submitButton.textContent = "Submitting...";
-    });
+          l1CodeInput.focus();
+          return;
+        }
+
+        // Check all required form fields.
+        if (!form.reportValidity()) {
+          event.preventDefault();
+          return;
+        }
+
+        // Confirm photograph is selected.
+        if (!photoInput.files.length) {
+          event.preventDefault();
+
+          alert("Please upload your pledge photograph.");
+          return;
+        }
+
+        const file = photoInput.files[0];
+
+        if (
+          !["image/jpeg", "image/png"].includes(file.type) ||
+          file.size === 0 ||
+          file.size > 10 * 1024 * 1024
+        ) {
+          event.preventDefault();
+
+          alert("Please select a valid JPG or PNG photograph up to 10 MB.");
+          return;
+        }
+
+        // Prevent accidental double submission.
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting...";
+
+      });
+
+    })();
   </script>
 
 </body>
