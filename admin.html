@@ -1,348 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
-
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Council 2027 | Admin Dashboard</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f6fb;color:#243047}
+header{background:linear-gradient(135deg,#123a76,#245aa4);color:white;padding:26px 30px}
+header h1{margin:0;font-size:25px}
+header p{margin:8px 0 0;opacity:.9}
+.container{max-width:1350px;margin:auto;padding:24px}
+.card{background:white;padding:24px;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.06);margin-bottom:20px}
+.login-card{max-width:420px;margin:65px auto}
+h2{color:#173b78;margin-top:0}
+label{display:block;margin:15px 0 7px;font-weight:bold;font-size:14px}
+input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;background:white}
+button{padding:12px 18px;border:none;border-radius:8px;background:#173b78;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#245aa4}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#e8eef8;color:#173b78}
+.secondary:hover{background:#d8e4f4}
+.danger{background:#b42318}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.stat{background:white;padding:22px;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.stat-label{font-size:13px;color:#667085}
+.stat-value{font-size:29px;font-weight:bold;color:#173b78;margin-top:8px}
+.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:20px}
+.table-wrapper{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:1100px}
+th{background:#edf3fb;color:#173b78;text-align:left;font-size:13px;padding:13px;white-space:nowrap}
+td{padding:13px;border-bottom:1px solid #e5e7eb;font-size:13px;vertical-align:top}
+tr:hover{background:#f8faff}
+.badge{display:inline-block;padding:5px 9px;border-radius:6px;font-size:12px;font-weight:bold}
+.unique{background:#e4f6ec;color:#137a49}
+.duplicate{background:#fff1e7;color:#b54708}
+.status{margin-top:12px;color:#667085;font-size:14px}
+.error{color:#b42318}
+.dashboard-header{display:flex;justify-content:space-between;align-items:center;gap:15px}
+#dashboard{display:none}
+#loginSection{display:block}
+@media(max-width:900px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.filters{grid-template-columns:repeat(2,1fr)}
 }
-
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f3f6fb;
-  color: #243047;
-}
-
-header {
-  background: linear-gradient(135deg, #123a76, #245aa4);
-  color: white;
-  padding: 26px 30px;
-}
-
-header h1 {
-  margin: 0;
-  font-size: 25px;
-}
-
-header p {
-  margin: 8px 0 0;
-  opacity: .9;
-}
-
-.container {
-  max-width: 1350px;
-  margin: auto;
-  padding: 24px;
-}
-
-.card {
-  background: white;
-  padding: 24px;
-  border-radius: 14px;
-  box-shadow: 0 4px 18px rgba(0,0,0,.06);
-  margin-bottom: 20px;
-}
-
-.login-card {
-  max-width: 420px;
-  margin: 65px auto;
-}
-
-h2 {
-  color: #173b78;
-  margin-top: 0;
-}
-
-label {
-  display: block;
-  margin: 15px 0 7px;
-  font-weight: bold;
-  font-size: 14px;
-}
-
-input,
-select {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font-size: 15px;
-  background: white;
-}
-
-button {
-  padding: 12px 18px;
-  border: none;
-  border-radius: 8px;
-  background: #173b78;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #245aa4;
-}
-
-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
-
-.secondary {
-  background: #e8eef8;
-  color: #173b78;
-}
-
-.secondary:hover {
-  background: #d8e4f4;
-}
-
-.danger {
-  background: #b42318;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
-.stat {
-  background: white;
-  padding: 22px;
-  border-radius: 12px;
-  box-shadow: 0 4px 18px rgba(0,0,0,.05);
-}
-
-.stat-label {
-  font-size: 13px;
-  color: #667085;
-}
-
-.stat-value {
-  font-size: 29px;
-  font-weight: bold;
-  color: #173b78;
-  margin-top: 8px;
-}
-
-.filters {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-}
-
-.actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 20px;
-}
-
-.table-wrapper {
-  overflow-x: auto;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 1100px;
-}
-
-th {
-  background: #edf3fb;
-  color: #173b78;
-  text-align: left;
-  font-size: 13px;
-  padding: 13px;
-  white-space: nowrap;
-}
-
-td {
-  padding: 13px;
-  border-bottom: 1px solid #e5e7eb;
-  font-size: 13px;
-  vertical-align: top;
-}
-
-tr:hover {
-  background: #f8faff;
-}
-
-.badge {
-  display: inline-block;
-  padding: 5px 9px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.unique {
-  background: #e4f6ec;
-  color: #137a49;
-}
-
-.duplicate {
-  background: #fff1e7;
-  color: #b54708;
-}
-
-.status {
-  margin-top: 12px;
-  color: #667085;
-  font-size: 14px;
-}
-
-.error {
-  color: #b42318;
-}
-
-.top-actions {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-
-.dashboard-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-}
-
-#dashboard {
-  display: none;
-}
-
-#loginSection {
-  display: block;
-}
-
-@media (max-width: 900px) {
-  .stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .filters {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 600px) {
-  .container {
-    padding: 14px;
-  }
-
-  header {
-    padding: 22px 18px;
-  }
-
-  .stats,
-  .filters {
-    grid-template-columns: 1fr;
-  }
-
-  .dashboard-header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
+@media(max-width:600px){
+.container{padding:14px}
+header{padding:22px 18px}
+.stats,.filters{grid-template-columns:1fr}
+.dashboard-header{align-items:flex-start;flex-direction:column}
 }
 </style>
-
 </head>
 
 <body>
 
 <header>
   <div class="dashboard-header">
-
     <div>
       <h1>Council 2027 | Pledge Dashboard</h1>
       <p>Jan'27 Initiative • Administrative Portal</p>
     </div>
-
-    <div class="top-actions">
-      <button
-        id="logoutButton"
-        class="danger"
-        style="display:none"
-        type="button">
-        Logout
-      </button>
-    </div>
-
+    <button id="logoutButton" class="danger" type="button" hidden>Logout</button>
   </div>
 </header>
 
-<!-- LOGIN -->
-
 <section id="loginSection">
-
   <div class="card login-card">
-
     <h2>Administrator Login</h2>
-
-    <p>
-      Sign in to access pledge submissions.
-    </p>
+    <p>Sign in to access pledge submissions.</p>
 
     <form id="loginForm">
-
       <label for="email">Email Address</label>
-
-      <input
-        id="email"
-        type="email"
-        autocomplete="username"
-        required
-      >
+      <input id="email" type="email" autocomplete="username" required>
 
       <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
 
-      <input
-        id="password"
-        type="password"
-        autocomplete="current-password"
-        required
-      >
-
-      <button
-        id="loginButton"
-        type="submit"
-        style="width:100%;margin-top:22px">
+      <button id="loginButton" type="submit" style="width:100%;margin-top:22px">
         Sign In
       </button>
-
     </form>
 
-    <p
-      id="loginMessage"
-      class="status"
-      role="status">
-    </p>
-
+    <p id="loginMessage" class="status" role="status"></p>
   </div>
-
 </section>
-
-<!-- DASHBOARD -->
 
 <main id="dashboard" class="container">
 
   <div class="stats">
-
     <div class="stat">
       <div class="stat-label">Total Submissions</div>
       <div class="stat-value" id="totalCount">0</div>
@@ -362,21 +110,15 @@ tr:hover {
       <div class="stat-label">Sydney + Gold Coast</div>
       <div class="stat-value" id="goldCoastCount">0</div>
     </div>
-
   </div>
 
   <div class="card">
-
     <h2>Search & Filter Submissions</h2>
 
     <div class="filters">
-
       <div>
         <label for="searchInput">Search</label>
-        <input
-          id="searchInput"
-          placeholder="L1 Code, Name or Branch"
-        >
+        <input id="searchInput" placeholder="L1 Code, Name or Branch">
       </div>
 
       <div>
@@ -391,9 +133,7 @@ tr:hover {
         <select id="councilFilter">
           <option value="">All Council Pledges</option>
           <option value="Sydney">Sydney</option>
-          <option value="Sydney + Gold Coast">
-            Sydney + Gold Coast
-          </option>
+          <option value="Sydney + Gold Coast">Sydney + Gold Coast</option>
         </select>
       </div>
 
@@ -401,55 +141,32 @@ tr:hover {
         <label for="janFilter">Jan'27 Pledge</label>
         <select id="janFilter">
           <option value="">All Jan'27 Pledges</option>
-          <option value="Dubai (Co-pay @ 10k)">
-            Dubai (Co-pay @ 10k)
-          </option>
-          <option value="Dubai (Fully Sponsored)">
-            Dubai (Fully Sponsored)
-          </option>
+          <option value="Dubai (Co-pay @ 10k)">Dubai (Co-pay @ 10k)</option>
+          <option value="Dubai (Fully Sponsored)">Dubai (Fully Sponsored)</option>
           <option value="Dubai (2 Seats - Fully Sponsored)">
             Dubai (2 Seats - Fully Sponsored)
           </option>
         </select>
       </div>
-
     </div>
 
     <div class="actions">
-
       <div>
-        <button id="refreshButton" type="button">
-          Refresh Data
-        </button>
-
-        <button
-          id="resetButton"
-          class="secondary"
-          type="button">
-          Reset Filters
-        </button>
+        <button id="refreshButton" type="button">Refresh Data</button>
+        <button id="resetButton" class="secondary" type="button">Reset Filters</button>
       </div>
-
-      <button id="exportButton" type="button">
-        Download CSV for Excel
-      </button>
-
+      <button id="exportButton" type="button">Download CSV for Excel</button>
     </div>
 
     <p id="dashboardStatus" class="status" role="status"></p>
-
   </div>
 
   <div class="card">
-
     <h2>Submission Records</h2>
-
     <p id="resultCount" class="status"></p>
 
     <div class="table-wrapper">
-
       <table>
-
         <thead>
           <tr>
             <th>Submission Date</th>
@@ -463,13 +180,9 @@ tr:hover {
             <th>Submission ID</th>
           </tr>
         </thead>
-
         <tbody id="submissionRows"></tbody>
-
       </table>
-
     </div>
-
   </div>
 
 </main>
@@ -478,14 +191,12 @@ tr:hover {
 
 <script>
 (function () {
-
   "use strict";
 
-  const SUPABASE_URL =
-    "https://sdzfxzkrettuhzizowax.supabase.co";
+  const SUPABASE_URL = "https://sdzfxzkrettuhzizowax.supabase.co";
 
   const PUBLISHABLE_KEY =
-    "sb_publishable_TpHbwIsf6mlcOPdx4XtwSA_HNHa6WSz";
+    "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE";
 
   const ADMIN_FUNCTION =
     SUPABASE_URL + "/functions/v1/pledge-admin";
@@ -495,63 +206,23 @@ tr:hover {
     PUBLISHABLE_KEY
   );
 
-  const loginSection =
-    document.getElementById("loginSection");
-
-  const dashboard =
-    document.getElementById("dashboard");
-
-  const loginForm =
-    document.getElementById("loginForm");
-
-  const loginMessage =
-    document.getElementById("loginMessage");
-
-  const loginButton =
-    document.getElementById("loginButton");
-
-  const logoutButton =
-    document.getElementById("logoutButton");
-
-  const dashboardStatus =
-    document.getElementById("dashboardStatus");
-
-  const submissionRows =
-    document.getElementById("submissionRows");
-
-  const searchInput =
-    document.getElementById("searchInput");
-
-  const channelFilter =
-    document.getElementById("channelFilter");
-
-  const councilFilter =
-    document.getElementById("councilFilter");
-
-  const janFilter =
-    document.getElementById("janFilter");
+  const $ = id => document.getElementById(id);
 
   let allSubmissions = [];
-
   let filteredSubmissions = [];
 
-  function showLogin() {
-    dashboard.style.display = "none";
-    loginSection.style.display = "block";
-    logoutButton.style.display = "none";
-    allSubmissions = [];
-    filteredSubmissions = [];
-  }
-
-  function showDashboard() {
-    loginSection.style.display = "none";
-    dashboard.style.display = "block";
-    logoutButton.style.display = "inline-block";
-  }
-
+  /*
+   * IMPORTANT:
+   * Uniqueness is based ONLY on L1 Code.
+   *
+   * Names, branches and channels are NOT used.
+   *
+   * Spaces and casing are ignored.
+   */
   function normalizeCode(value) {
-    return String(value || "")
+    return String(value ?? "")
       .trim()
+      .replace(/\s+/g, "")
       .toUpperCase();
   }
 
@@ -561,32 +232,43 @@ tr:hover {
     records.forEach(record => {
       const code = normalizeCode(record.l1_code);
 
-      counts.set(
-        code,
-        (counts.get(code) || 0) + 1
-      );
+      // Do not treat missing codes as a valid unique L1.
+      if (!code) return;
+
+      counts.set(code, (counts.get(code) || 0) + 1);
     });
 
     return counts;
   }
 
-  function setStatus(message, isError = false) {
-    dashboardStatus.textContent = message;
-    dashboardStatus.className =
-      isError ? "status error" : "status";
+  function showLogin() {
+    $("dashboard").style.display = "none";
+    $("loginSection").style.display = "block";
+    $("logoutButton").hidden = true;
+
+    allSubmissions = [];
+    filteredSubmissions = [];
+  }
+
+  function showDashboard() {
+    $("loginSection").style.display = "none";
+    $("dashboard").style.display = "block";
+    $("logoutButton").hidden = false;
+  }
+
+  function setStatus(message, error = false) {
+    $("dashboardStatus").textContent = message;
+    $("dashboardStatus").className =
+      error ? "status error" : "status";
   }
 
   async function getSession() {
-    const { data, error } =
-      await client.auth.getSession();
-
+    const { data, error } = await client.auth.getSession();
     if (error) throw error;
-
     return data.session;
   }
 
   async function fetchPage(page, token) {
-
     const url = new URL(ADMIN_FUNCTION);
 
     url.searchParams.set("page", String(page));
@@ -603,23 +285,18 @@ tr:hover {
     const result = await response.json();
 
     if (!response.ok || !result.success) {
-      throw new Error(
-        result.error || "Unable to load submissions."
-      );
+      throw new Error(result.error || "Unable to load submissions.");
     }
 
     return result;
   }
 
   async function loadSubmissions() {
-
     setStatus("Loading submissions...");
-
-    document.getElementById("refreshButton").disabled = true;
-    document.getElementById("exportButton").disabled = true;
+    $("refreshButton").disabled = true;
+    $("exportButton").disabled = true;
 
     try {
-
       const session = await getSession();
 
       if (!session) {
@@ -627,69 +304,43 @@ tr:hover {
         return;
       }
 
-      const firstPage = await fetchPage(
-        1,
-        session.access_token
-      );
+      const firstPage = await fetchPage(1, session.access_token);
 
       const total = Number(firstPage.total) || 0;
-      const pageSize = 100;
-      const totalPages = Math.ceil(total / pageSize);
+      const totalPages = Math.ceil(total / 100);
 
-      // Safety cap for this first dashboard version.
       if (total > 5000) {
         throw new Error(
-          "More than 5,000 submissions. A server-side export is required."
+          "More than 5,000 records. Server-side export is required."
         );
       }
 
       const records = [...firstPage.submissions];
 
       for (let page = 2; page <= totalPages; page++) {
-        const result = await fetchPage(
-          page,
-          session.access_token
-        );
-
+        const result = await fetchPage(page, session.access_token);
         records.push(...result.submissions);
       }
 
       allSubmissions = records;
 
       populateChannels();
-
       updateStatistics();
-
       applyFilters();
 
-      setStatus(
-        "Loaded " + records.length + " submissions."
-      );
+      setStatus("Loaded " + records.length + " submissions.");
 
     } catch (error) {
-
       console.error(error);
-
       setStatus(error.message, true);
-
-      if (
-        error.message.includes("login") ||
-        error.message.includes("expired")
-      ) {
-        showLogin();
-      }
-
     } finally {
-
-      document.getElementById("refreshButton").disabled = false;
-      document.getElementById("exportButton").disabled = false;
-
+      $("refreshButton").disabled = false;
+      $("exportButton").disabled = false;
     }
   }
 
   function populateChannels() {
-
-    const selected = channelFilter.value;
+    const selected = $("channelFilter").value;
 
     const channels = [...new Set(
       allSubmissions
@@ -697,68 +348,60 @@ tr:hover {
         .filter(Boolean)
     )].sort();
 
-    channelFilter.replaceChildren();
+    $("channelFilter").replaceChildren();
 
     const allOption = document.createElement("option");
     allOption.value = "";
     allOption.textContent = "All Channels";
-
-    channelFilter.appendChild(allOption);
+    $("channelFilter").appendChild(allOption);
 
     channels.forEach(channel => {
       const option = document.createElement("option");
-
       option.value = channel;
       option.textContent = channel;
-
-      channelFilter.appendChild(option);
+      $("channelFilter").appendChild(option);
     });
 
-    channelFilter.value =
+    $("channelFilter").value =
       channels.includes(selected) ? selected : "";
   }
 
   function updateStatistics() {
-
     const counts = countByL1(allSubmissions);
 
-    let duplicates = 0;
+    let duplicateCodes = 0;
+    let uniqueCodes = 0;
 
     counts.forEach(count => {
-      if (count > 1) duplicates++;
+      if (count > 1) {
+        duplicateCodes++;
+      } else {
+        uniqueCodes++;
+      }
     });
 
-    const goldCoast = allSubmissions.filter(
-      record =>
-        record.council_pledge === "Sydney + Gold Coast"
+    const goldCoastCount = allSubmissions.filter(
+      record => record.council_pledge === "Sydney + Gold Coast"
     ).length;
 
-    document.getElementById("totalCount").textContent =
-      allSubmissions.length;
+    $("totalCount").textContent = allSubmissions.length;
 
-    document.getElementById("uniqueCount").textContent =
-      counts.size;
+    // Number of L1 codes appearing exactly once.
+    $("uniqueCount").textContent = uniqueCodes;
 
-    document.getElementById("duplicateCount").textContent =
-      duplicates;
+    // Number of L1 codes appearing more than once.
+    $("duplicateCount").textContent = duplicateCodes;
 
-    document.getElementById("goldCoastCount").textContent =
-      goldCoast;
+    $("goldCoastCount").textContent = goldCoastCount;
   }
 
   function applyFilters() {
-
-    const search =
-      searchInput.value.trim().toLowerCase();
-
-    const channel = channelFilter.value;
-
-    const council = councilFilter.value;
-
-    const jan = janFilter.value;
+    const search = $("searchInput").value.trim().toLowerCase();
+    const channel = $("channelFilter").value;
+    const council = $("councilFilter").value;
+    const jan = $("janFilter").value;
 
     filteredSubmissions = allSubmissions.filter(record => {
-
       const searchable = [
         record.l1_code,
         record.l1_name,
@@ -771,7 +414,6 @@ tr:hover {
         (!council || record.council_pledge === council) &&
         (!jan || record.jan27_pledge === jan)
       );
-
     });
 
     renderTable();
@@ -781,23 +423,17 @@ tr:hover {
     const cell = document.createElement("td");
     cell.textContent = String(value ?? "");
     row.appendChild(cell);
-    return cell;
   }
 
   function renderTable() {
-
-    submissionRows.replaceChildren();
+    $("submissionRows").replaceChildren();
 
     const counts = countByL1(allSubmissions);
 
-    document.getElementById("resultCount").textContent =
+    $("resultCount").textContent =
       filteredSubmissions.length + " matching submissions";
 
-    // Render a maximum of 200 rows at a time.
-    const visibleRecords = filteredSubmissions.slice(0, 200);
-
-    visibleRecords.forEach(record => {
-
+    filteredSubmissions.slice(0, 200).forEach(record => {
       const row = document.createElement("tr");
 
       const date = record.created_at
@@ -816,40 +452,39 @@ tr:hover {
       addCell(row, record.jan27_pledge);
 
       const statusCell = document.createElement("td");
-
       const badge = document.createElement("span");
 
-      const count =
-        counts.get(normalizeCode(record.l1_code)) || 0;
+      const code = normalizeCode(record.l1_code);
+      const count = counts.get(code) || 0;
 
       badge.className =
         "badge " + (count > 1 ? "duplicate" : "unique");
 
       badge.textContent =
-        count > 1 ? "Duplicate (" + count + ")" : "Unique";
+        count > 1
+          ? "Duplicate (" + count + ")"
+          : "Unique";
 
       statusCell.appendChild(badge);
       row.appendChild(statusCell);
 
       addCell(row, record.id);
 
-      submissionRows.appendChild(row);
-
+      $("submissionRows").appendChild(row);
     });
 
     if (filteredSubmissions.length > 200) {
       setStatus(
-        "Showing the first 200 matching rows. CSV export includes all matching records."
+        "Showing first 200 matching records. CSV includes all matching records."
       );
     }
   }
 
   function csvValue(value) {
-
     let text = String(value ?? "");
 
-    // Reduce spreadsheet formula injection risk.
-    if (/^[\s]*[=+\-@]/.test(text)) {
+    // Prevent spreadsheet formula execution from user-entered fields.
+    if (/^\s*[=+\-@]/.test(text)) {
       text = "'" + text;
     }
 
@@ -857,7 +492,6 @@ tr:hover {
   }
 
   function exportCSV() {
-
     const counts = countByL1(allSubmissions);
 
     const headers = [
@@ -874,9 +508,8 @@ tr:hover {
     ];
 
     const rows = filteredSubmissions.map(record => {
-
-      const count =
-        counts.get(normalizeCode(record.l1_code)) || 0;
+      const code = normalizeCode(record.l1_code);
+      const count = counts.get(code) || 0;
 
       return [
         record.id,
@@ -890,7 +523,6 @@ tr:hover {
         count > 1 ? "Duplicate" : "Unique",
         record.picture_public_id
       ];
-
     });
 
     const csv = [
@@ -904,8 +536,8 @@ tr:hover {
     );
 
     const url = URL.createObjectURL(blob);
-
     const link = document.createElement("a");
+
     link.href = url;
     link.download = "Council_2027_Pledge_Submissions.csv";
 
@@ -916,20 +548,15 @@ tr:hover {
     URL.revokeObjectURL(url);
   }
 
-  loginForm.addEventListener("submit", async event => {
-
+  $("loginForm").addEventListener("submit", async event => {
     event.preventDefault();
 
-    loginMessage.textContent = "Signing in...";
-    loginButton.disabled = true;
+    $("loginMessage").textContent = "Signing in...";
+    $("loginButton").disabled = true;
 
     try {
-
-      const email =
-        document.getElementById("email").value.trim();
-
-      const password =
-        document.getElementById("password").value;
+      const email = $("email").value.trim();
+      const password = $("password").value;
 
       const { data, error } =
         await client.auth.signInWithPassword({
@@ -938,65 +565,50 @@ tr:hover {
         });
 
       if (error) throw error;
-
       if (!data.session) {
         throw new Error("Login session was not created.");
       }
 
       showDashboard();
-
       await loadSubmissions();
 
     } catch (error) {
-
-      loginMessage.textContent = error.message;
-      loginMessage.className = "status error";
-
+      $("loginMessage").textContent = error.message;
+      $("loginMessage").className = "status error";
     } finally {
-
-      loginButton.disabled = false;
-
+      $("loginButton").disabled = false;
     }
   });
 
-  logoutButton.addEventListener("click", async () => {
+  $("logoutButton").addEventListener("click", async () => {
     await client.auth.signOut();
     showLogin();
   });
 
-  document.getElementById("refreshButton")
-    .addEventListener("click", loadSubmissions);
+  $("refreshButton").addEventListener("click", loadSubmissions);
 
-  document.getElementById("resetButton")
-    .addEventListener("click", () => {
+  $("resetButton").addEventListener("click", () => {
+    $("searchInput").value = "";
+    $("channelFilter").value = "";
+    $("councilFilter").value = "";
+    $("janFilter").value = "";
+    applyFilters();
+  });
 
-      searchInput.value = "";
-      channelFilter.value = "";
-      councilFilter.value = "";
-      janFilter.value = "";
-
-      applyFilters();
-
-    });
-
-  document.getElementById("exportButton")
-    .addEventListener("click", exportCSV);
+  $("exportButton").addEventListener("click", exportCSV);
 
   [
-    searchInput,
-    channelFilter,
-    councilFilter,
-    janFilter
+    $("searchInput"),
+    $("channelFilter"),
+    $("councilFilter"),
+    $("janFilter")
   ].forEach(element => {
     element.addEventListener("input", applyFilters);
     element.addEventListener("change", applyFilters);
   });
 
-  // Restore an existing login session.
   (async function initialize() {
-
     try {
-
       const session = await getSession();
 
       if (session) {
@@ -1005,12 +617,10 @@ tr:hover {
       } else {
         showLogin();
       }
-
     } catch (error) {
       console.error(error);
       showLogin();
     }
-
   })();
 
 })();
