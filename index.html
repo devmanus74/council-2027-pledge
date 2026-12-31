@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Council 2027 Pledge Registration</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6fb;
+      margin: 0;
+      padding: 20px;
+      color: #243047;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 30px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      color: #173b78;
+      font-size: 26px;
+    }
+
+    .subtitle {
+      color: #667085;
+      line-height: 1.6;
+    }
+
+    .section {
+      margin-top: 30px;
+      padding-top: 15px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-top: 18px;
+      margin-bottom: 7px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccd3df;
+      border-radius: 8px;
+      box-sizing: border-box;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      background: #173b78;
+      color: white;
+      padding: 15px;
+      border: none;
+      border-radius: 8px;
+      font-size: 17px;
+      margin-top: 25px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #2457a0;
+    }
+
+    .note {
+      background: #edf4ff;
+      padding: 15px;
+      border-radius: 8px;
+      line-height: 1.5;
+    }
+
+    #preview {
+      display: none;
+      max-width: 100%;
+      max-height: 300px;
+      margin-top: 15px;
+      border-radius: 8px;
+    }
+
+    .required {
+      color: #d92d20;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Pledge Registration</h1>
+
+  <h3>Council 2027 & Jan'27 Initiative</h3>
+
+  <p class="subtitle">
+    Please fill in the details below and submit
+    your pledge selections along with the
+    required photograph.
+  </p>
+
+  <form id="pledgeForm">
+
+    <div class="section">
+      <h3>Section A: Respondent Details</h3>
+
+      <label>L1 Code <span class="required">*</span></label>
+      <input type="text" name="l1_code" required maxlength="200">
+
+      <label>L1 Name <span class="required">*</span></label>
+      <input type="text" name="l1_name" required maxlength="200">
+
+      <label>Branch Name <span class="required">*</span></label>
+      <input type="text" name="branch_name" required maxlength="200">
+
+      <label>Channel Name <span class="required">*</span></label>
+      <input type="text" name="channel_name" required maxlength="200">
+    </div>
+
+    <div class="section">
+      <h3>Section B: Pledge Selection</h3>
+
+      <label>
+        I Pledge for (Council - 2027)
+        <span class="required">*</span>
+      </label>
+
+      <select name="council_pledge" required>
+        <option value="">Select your pledge</option>
+        <option>Sydney</option>
+        <option>Sydney + Gold Coast</option>
+      </select>
+
+      <label>
+        I Pledge for (Jan'27 Initiative)
+        <span class="required">*</span>
+      </label>
+
+      <select name="jan27_pledge" required>
+        <option value="">Select your pledge</option>
+        <option>Dubai (Co-pay @ 10k)</option>
+        <option>Dubai (Fully Sponsored)</option>
+        <option>Dubai (2 Seats - Fully Sponsored)</option>
+      </select>
+    </div>
+
+    <div class="section">
+      <h3>Section C: Photograph Upload</h3>
+
+      <div class="note">
+        Please upload a clear picture – You and
+        your L1 holding the Pledge Card, with
+        your Pledge Selection clearly visible.
+      </div>
+
+      <label>
+        Upload Picture Here
+        <span class="required">*</span>
+      </label>
+
+      <input
+        type="file"
+        name="photo"
+        id="photo"
+        accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+        required
+      >
+
+      <img id="preview" alt="Selected photograph preview">
+
+      <button type="button" id="removePhoto" hidden>
+        Remove Photograph
+      </button>
+    </div>
+
+    <button type="button" disabled>
+      Submission will be enabled after backend testing
+    </button>
+
+  </form>
+
+</div>
+
+<script>
+  const photoInput = document.getElementById("photo");
+  const preview = document.getElementById("preview");
+  const removeButton = document.getElementById("removePhoto");
+
+  photoInput.addEventListener("change", function () {
+    const file = this.files[0];
+
+    preview.style.display = "none";
+    preview.removeAttribute("src");
+    removeButton.hidden = true;
+
+    if (!file) return;
+
+    if (!["image/jpeg", "image/png"].includes(file.type)) {
+      alert("Please select a JPG or PNG photograph.");
+      this.value = "";
+      return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      alert("Photograph must be 10 MB or smaller.");
+      this.value = "";
+      return;
+    }
+
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = "block";
+    removeButton.hidden = false;
+  });
+
+  removeButton.addEventListener("click", function () {
+    photoInput.value = "";
+    preview.removeAttribute("src");
+    preview.style.display = "none";
+    removeButton.hidden = true;
+  });
+</script>
+
+</body>
+</html>
