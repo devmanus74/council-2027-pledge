@@ -3,13 +3,10 @@
 
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
-
-  <title>Pledge Submission Confirmation</title>
+  <title>Pledge Submitted Successfully</title>
 
   <style>
     * {
@@ -23,8 +20,8 @@
       font-family: Arial, Helvetica, sans-serif;
       color: #243047;
       display: flex;
-      align-items: center;
       justify-content: center;
+      align-items: center;
       padding: 20px;
     }
 
@@ -33,21 +30,21 @@
       max-width: 480px;
       background: white;
       border-radius: 20px;
-      padding: 40px 30px;
+      padding: 40px 28px;
       text-align: center;
-      box-shadow: 0 8px 30px rgba(20, 45, 90, 0.09);
+      box-shadow: 0 8px 30px rgba(20,45,90,0.1);
     }
 
     .success-icon {
       width: 78px;
       height: 78px;
-      margin: 0 auto 25px;
-      border-radius: 50%;
+      margin: 0 auto 24px;
       background: #e4f6ec;
       color: #13804a;
+      border-radius: 50%;
       display: flex;
-      align-items: center;
       justify-content: center;
+      align-items: center;
       font-size: 42px;
       font-weight: bold;
     }
@@ -55,15 +52,15 @@
     .initiative {
       color: #315d9b;
       font-size: 12px;
-      letter-spacing: 1.2px;
+      letter-spacing: 1px;
       font-weight: bold;
       text-transform: uppercase;
     }
 
     h1 {
       color: #173b78;
-      font-size: 29px;
-      margin: 18px 0 14px;
+      font-size: 28px;
+      margin: 18px 0 12px;
     }
 
     .description {
@@ -76,134 +73,4 @@
       background: #f3f7fc;
       padding: 20px;
       border-radius: 12px;
-      margin: 28px 0;
-      text-align: left;
-    }
-
-    .reference-label {
-      font-size: 12px;
-      color: #66758a;
-      margin-bottom: 8px;
-    }
-
-    .reference-value {
-      font-size: 14px;
-      color: #173b78;
-      font-weight: bold;
-      overflow-wrap: anywhere;
-    }
-
-    .button {
-      display: block;
-      width: 100%;
-      padding: 16px;
-      background: #173b78;
-      color: white;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 16px;
-      transition: background 0.2s;
-    }
-
-    .button:hover {
-      background: #245aa4;
-    }
-
-    .footer {
-      margin-top: 25px;
-      color: #98a2b3;
-      font-size: 12px;
-      line-height: 1.5;
-    }
-
-    @media (max-width: 600px) {
-      .container {
-        padding: 30px 22px;
-      }
-
-      h1 {
-        font-size: 25px;
-      }
-    }
-  </style>
-
-</head>
-
-<body>
-
-  <main class="container">
-
-    <div class="success-icon">
-      ✓
-    </div>
-
-    <div class="initiative">
-      Council 2027 & Jan'27 Initiative
-    </div>
-
-    <h1 id="heading">
-      Submission Reference
-    </h1>
-
-    <p class="description" id="description">
-      Your submission reference is shown below.
-    </p>
-
-    <div class="reference-box">
-
-      <div class="reference-label">
-        Submission Reference ID
-      </div>
-
-      <div
-        class="reference-value"
-        id="submissionReference"
-      >
-        Loading...
-      </div>
-
-    </div>
-
-    <a
-      href="index.html"
-      class="button"
-    >
-      Submit Another Pledge
-    </a>
-
-    <div class="footer">
-      Council 2027 & Jan'27 Initiative
-      <br>
-      Please retain your submission reference.
-    </div>
-
-  </main>
-
-  <script>
-    const params = new URLSearchParams(
-      window.location.search
-    );
-
-    const submissionId = params.get("id");
-
-    const referenceElement =
-      document.getElementById("submissionReference");
-
-    const heading =
-      document.getElementById("heading");
-
-    const description =
-      document.getElementById("description");
-
-    const uuidPattern =
-      /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-
-    if (submissionId && uuidPattern.test(submissionId)) {
-      referenceElement.textContent = submissionId;
-
-      heading.textContent = "Pledge Submitted!";
-
-      description.textContent =
-        "Thank you! Your pledge details and supporting photograph have been successfully received.";
-    } else
+      margin: 
