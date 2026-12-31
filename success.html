@@ -73,4 +73,127 @@
       background: #f3f7fc;
       padding: 20px;
       border-radius: 12px;
-      margin: 
+      margin: 28px 0;
+      text-align: left;
+    }
+
+    .reference-label {
+      color: #66758a;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .reference-value {
+      color: #173b78;
+      font-size: 14px;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+      user-select: all;
+    }
+
+    .button {
+      display: block;
+      background: #173b78;
+      color: white;
+      text-decoration: none;
+      padding: 16px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .button:hover {
+      background: #245aa4;
+    }
+
+    .footer {
+      color: #98a2b3;
+      font-size: 12px;
+      margin-top: 25px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 30px 22px;
+      }
+
+      h1 {
+        font-size: 25px;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <main class="container">
+
+    <div class="success-icon">✓</div>
+
+    <div class="initiative">
+      Council 2027 & Jan'27 Initiative
+    </div>
+
+    <h1>Pledge Submitted!</h1>
+
+    <p class="description">
+      Thank you! If you arrived here after submitting
+      your pledge, please retain the reference below.
+    </p>
+
+    <div class="reference-box">
+
+      <div class="reference-label">
+        Submission Reference ID
+      </div>
+
+      <div
+        class="reference-value"
+        id="submissionReference"
+      >
+        No reference provided
+      </div>
+
+    </div>
+
+    <a
+      class="button"
+      href="index.html"
+    >
+      Submit Another Pledge
+    </a>
+
+    <div class="footer">
+      Council 2027 & Jan'27 Initiative
+      <br>
+      Please retain your submission reference.
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+
+      const params = new URLSearchParams(
+        window.location.search
+      );
+
+      const submissionId = params.get("id");
+
+      const referenceElement =
+        document.getElementById("submissionReference");
+
+      if (submissionId) {
+        referenceElement.textContent = submissionId;
+      } else {
+        referenceElement.textContent =
+          "No submission reference was provided.";
+      }
+
+    })();
+  </script>
+
+</body>
+</html>
